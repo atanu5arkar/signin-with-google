@@ -1,0 +1,16 @@
+{
+    "name": "@asx/signin-with-google",
+    "version": "0.1.1",
+    "license": "MIT",
+    "exports": "./src/SignInWithGoogle.tsx",
+    "publish": {
+        "exclude": [
+            "./src/main.tsx",
+            "./src/App.tsx",
+            "index.html",
+            "*.yaml",
+            "*.js*",
+            "vite*"
+        ]
+    }
+}
