@@ -1,6 +1,6 @@
 {
     "name": "@asx/signin-with-google",
-    "version": "0.1.12",
+    "version": "0.1.14",
     "license": "MIT",
     "exports": "./src/SignInWithGoogle.tsx",
     "publish": {
