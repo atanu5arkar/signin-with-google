@@ -1,28 +1,48 @@
-/**
- * This is a React component to implement user sign in using Google's OAuth2.0 flow.
- * @module
- */
+import { useEffect, type JSX, type ReactNode } from "react";
 
-import { useEffect, type JSX } from "react";
-
-type Props = {
+/** The props required to trigger the flow for OAuth 2.0 */
+export type Props = {
+  /** The ID assigned to a web application client within a Google Cloud Project. */
   clientId: string;
-  scope: string;
+  /**
+   * A space-separated list of resources that the application needs consent for.
+   * In typical auth scenarios, they usually refer to user email and profile information.
+   *
+   * @default "openid email profile"
+   */
+  scope?: string;
+  /**
+   * A valid route in the React app where the Google API will redirect to at the end of the
+   * authorization flow. It must be one of the authorized redirect URIs configured in the
+   * Cloud Console.
+   */
   redirectUri: string;
+  /** The function to be invoked with the access token after a successful authorization. */
   callbackFn: (accessToken: string) => any;
+  /** Any CSS classes to style the button. */
+  className: string;
+  /**
+   * The content to be rendered within the button, e.g. a custom label like "Continue with Google"
+   * beside a logo.
+   */
+  children: ReactNode;
 };
 
 /**
- * @param {Props} props
+ * A React component to implement user sign in using Google OAuth 2.0 with built-in CSRF
+ * protection.
  */
-export default function SignInWithGoogle({
-  clientId,
-  scope,
-  redirectUri,
-  callbackFn,
-}: Props): JSX.Element {
+export default function SignInWithGoogle(props: Props): JSX.Element {
+  const {
+    scope = "openid email profile",
+    clientId,
+    redirectUri,
+    callbackFn,
+    className,
+    children,
+  } = props;
+
   function initOAuthFlow() {
-    // Prevent CSRF attacks
     const reqState = crypto.randomUUID();
     localStorage.setItem("g_oauth_state", reqState);
 
@@ -56,8 +76,8 @@ export default function SignInWithGoogle({
   }, []);
 
   return (
-    <button type="button" onClick={initOAuthFlow}>
-      Sign In with Google
+    <button type="button" onClick={initOAuthFlow} className={className}>
+      {children}
     </button>
   );
 }
